@@ -1,0 +1,82 @@
+# Technical checklist before going live
+
+Internal notes, not published (the deploy workflow skips `_notes`).
+Nothing here is urgent while the site lives on GitHub Pages — it all becomes
+relevant when the site moves to the customer's hosting.
+
+---
+
+## Self-host the fonts -- **done 04/Dec/26**
+
+The four pages used to load Inter from `fonts.googleapis.com`, so every visitor's
+browser contacted Google and handed over its IP address. A Munich court
+(LG München I, 2022) awarded damages over exactly this, and a wave of warning
+letters followed in Germany.
+
+Inter now lives in `assets/fonts/`: one variable woff2 per subset (weight 100-900),
+wired up by `assets/fonts/inter.css` with the original `unicode-range` rules, plus
+the OFL licence text the font's licence requires us to ship alongside it. No
+external request remains, and the pages look exactly as before.
+
+Nine static weights became seven subset files, 218 KB in the repository, of which a
+German visitor downloads 48 KB and a Russian one 67 KB. Italic was dropped -- the
+markup never used it.
+
+Note: the frozen snapshots under `/v/` still carry the old Google link. They are
+internal review copies and are deliberately never rewritten; the production site
+will not contain them.
+
+---
+
+## Remove Google Analytics -- **before launch**
+
+`G-YXCQMW2BWN` was added on our own initiative; the customer never asked for it.
+It is our tracking ID, and it drags in consent-banner requirements under nDSG/GDPR.
+Remove it, or replace it with something cookie-free (Plausible, GoatCounter) if
+Hermann wants numbers.
+
+---
+
+## Build Tailwind instead of loading the CDN -- **before launch**
+
+Both pages pull `cdn.tailwindcss.com`, which compiles styles in the visitor's
+browser: ~300 KB of JavaScript, a delay before first paint, and a dependency on
+someone else's service. Build a static stylesheet once (10-20 KB) and commit it.
+1-2 hours.
+
+---
+
+## Move the remaining images off wirthsim.com -- **before launch**
+
+The logo and the application screenshot still load from the old site. If it is
+switched off, both disappear. Copy them into `assets/` like the video and the PDFs.
+
+---
+
+## SEO basics -- **before launch**
+
+None of this exists yet: meta description, Open Graph tags (no link preview in
+WhatsApp or LinkedIn today), favicon, `sitemap.xml`, `robots.txt`. 3-5 hours.
+
+## Language URLs for search engines -- **separate job, needs a decision**
+
+All six languages share one address; the language is switched by script and kept
+in localStorage. Search engines will only ever index the German version. Making
+the other languages findable means separate paths (`/en/`, `/fr/`, …) plus
+hreflang markup — an architecture change, 6-10 hours. Only worth it if Hermann
+expects traffic from search in languages other than German.
+
+---
+
+## Redirects from the old addresses -- **before launch**
+
+`produkt.html`, `dokumentation.html`, `download.html`, `wirthsim-68.html` and the
+`home-news/*` pages are linked from outside and sit in Google's index. Without
+redirects they all turn into 404s.
+
+---
+
+## Check the Web3Forms limits -- **before launch**
+
+The download form runs on the free tier, capped at 250 submissions per month.
+Fine for now; worth watching once the site is public.
