@@ -42,7 +42,29 @@
     <a href="vs2/">VS2 — dunkel</a>
     <a href="vs3/">VS3 — hell</a>
   </p>
-  <ul class="commits"><li><details open><summary><span class="sha">a71d96f</span> Date the lifted-restrictions news to release 1.6.0</summary><pre>The sentence came from the old site, where it names 1.6.0 — the release the
+  <ul class="commits"><li><details open><summary><span class="sha">82431d5</span> Serve Inter from our own hosting instead of Google Fonts</summary><pre>The four pages loaded Inter from fonts.googleapis.com, so every visitor's
+browser contacted Google and handed over its IP address. LG München I
+awarded damages over exactly that in 2022, and the same exposure applies to
+a Swiss site with European visitors.
+
+Inter now lives in assets/fonts: one variable woff2 per subset, weights
+100-900, wired up by assets/fonts/inter.css with the unicode-range rules
+unchanged from Google's stylesheet. The OFL 1.1 licence text ships alongside
+the files, as the licence requires when they are redistributed. Nothing
+changes visually.
+
+Nine static weights became seven subset files, 218 KB in the repository, of
+which a German visitor downloads 48 KB and a Russian one 67 KB. Italic is
+gone because the markup never used it, and Chinese still falls back to the
+system font since Inter carries no CJK glyphs.
+
+The frozen snapshots under /v/ keep the old Google link on purpose: they are
+internal review copies and are never rewritten.
+
+Also adds _notes/todo-before-launch.md, the technical checklist for the move
+to the customer's hosting, which until now only existed locally. Like the
+other notes it is versioned but not published, since the workflow skips the
+folder.</pre></details></li><li><details open><summary><span class="sha">a71d96f</span> Date the lifted-restrictions news to release 1.6.0</summary><pre>The sentence came from the old site, where it names 1.6.0 — the release the
 restrictions were actually lifted with. Ours substituted the current version,
 which read as if 1.7.3 had done it. Card title and badge followed: it is a
 historical entry now, not the latest release, so the 'Aktuell' badge is gone.
