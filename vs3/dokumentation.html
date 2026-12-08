@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WirthSim MovieDoc — Dokumentation</title>
+  <title>WirthSim MovieDoc - Dokumentation</title>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-YXCQMW2BWN"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -141,18 +141,18 @@
     [data-lang-menu].open { display: block; }
     [data-lang-option][aria-current="true"] { color: #2563eb; font-weight: 600; }
 
-    /* Download form (inline) */
-    [data-download-form] input,
-    [data-download-form] textarea {
+    /* Mail forms: the download gate and the contact page */
+    [data-mailform] input,
+    [data-mailform] textarea {
       background: #fff;
       border: 1px solid #e2e8f0;
       color: #0f172a;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
-    [data-download-form] input::placeholder,
-    [data-download-form] textarea::placeholder { color: #94a3b8; }
-    [data-download-form] input:focus,
-    [data-download-form] textarea:focus {
+    [data-mailform] input::placeholder,
+    [data-mailform] textarea::placeholder { color: #94a3b8; }
+    [data-mailform] input:focus,
+    [data-mailform] textarea:focus {
       outline: none;
       border-color: #2563eb;
       box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
@@ -200,6 +200,7 @@
           <a href="index.html#features" class="nav-link hover:text-slate-900 transition-colors" data-i18n="nav.product">Produkt</a>
           <a href="dokumentation.html" class="nav-link hover:text-slate-900 transition-colors" data-i18n="nav.docs">Dokumentation</a>
           <a href="index.html#about" class="nav-link hover:text-slate-900 transition-colors" data-i18n="nav.about">Wirthsim</a>
+          <a href="kontakt.html" class="nav-link hover:text-slate-900 transition-colors" data-i18n="nav.contact">Kontakt</a>
         </nav>
 
         <!-- CTA + Language + Burger -->
@@ -248,6 +249,7 @@
         <a href="index.html#features" class="hover:text-slate-900 transition-colors" data-i18n="nav.product">Produkt</a>
         <a href="dokumentation.html" class="hover:text-slate-900 transition-colors" data-i18n="nav.docs">Dokumentation</a>
           <a href="index.html#about" class="hover:text-slate-900 transition-colors" data-i18n="nav.about">Wirthsim</a>
+        <a href="kontakt.html" class="hover:text-slate-900 transition-colors" data-i18n="nav.contact">Kontakt</a>
         <a href="index.html#download" class="btn-primary px-5 py-2.5 rounded-xl text-white text-center" data-i18n="nav.download">Download</a>
       </div>
     </div>
@@ -261,16 +263,20 @@
       <div class="inline-block bg-cyan-50 border border-cyan-100 rounded-full px-4 py-1.5 text-xs font-semibold text-cyan-700 tracking-wider uppercase mb-4" data-i18n="docs.badge">Dokumentation</div>
       <h1 class="text-3xl lg:text-5xl font-black mb-6 text-slate-900" data-i18n="docs.title">WirthSim <span class="gradient-text">MovieDoc</span></h1>
 
-      <p class="text-slate-600 leading-relaxed mb-8" data-i18n="docs.desc">
-        WirthSim MovieDoc beinhaltet ca. 100 Kurzfilme und erläutert in diesen anschaulich
-        die Erstellung von Layouts. Jeder MovieDoc Film dauert zwischen 2-4 Minuten.
-      </p>
+      <p class="text-slate-600 leading-relaxed mb-8" data-i18n="docs.desc">WirthSim MovieDoc beinhaltet ca. 100 Kurzfilme und erläutert in diesen anschaulich die Erstellung von Layouts. Jedes Thema bzw. Layout startet auf einem «weissen Papier». Die Erstellung von Simulationsmodellen beginnt meist mit der Platzierung des ersten Förderers auf dem Layout (Grid) und wird direkt von der Bildschirmoberfläche abgefilmt. Den Anwendern von WirthSim wird durch dieses Vorgehen jeder einzelne Schritt bis zur lauffähigen Simulation bzw. Emulation aufgezeigt. Die Filme können jederzeit angehalten bzw. zu einer bestimmten Filmsequenz vor- oder zurückgespult werden. Jeder MovieDoc Film dauert zwischen 2-4 Minuten.</p>
 
-      <a href="https://wirthsim.com/files/theme-src/Dokumentation/MovieDoc%20v1.6.0.pdf" target="_blank" rel="noopener" class="inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-white border border-slate-200 hover:border-blue-300 hover:bg-blue-50 transition-colors text-slate-700 font-medium shadow-sm mb-12">
-        <svg class="w-5 h-5 text-blue-600 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-        <span data-i18n="docs.overviewPdf">Übersicht MovieDoc Themen</span>
-        <span class="text-xs text-slate-400 flex-shrink-0">PDF · 2.5 MiB</span>
-      </a>
+      <div class="space-y-2 mb-12">
+        <a href="../assets/MovieDoc_v1.7.0_german.pdf" target="_blank" rel="noopener" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-200 hover:bg-blue-50 transition-colors">
+          <svg class="w-5 h-5 text-blue-600 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span class="flex-1 text-sm font-medium text-slate-700" data-i18n="docs.overviewPdfDe">Übersicht MovieDoc Themen - Deutsch</span>
+          <span class="text-xs text-slate-400 flex-shrink-0">PDF · 2.1 MiB</span>
+        </a>
+        <a href="../assets/MovieDoc_v1.7.0_english.pdf" target="_blank" rel="noopener" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-200 hover:bg-blue-50 transition-colors">
+          <svg class="w-5 h-5 text-blue-600 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span class="flex-1 text-sm font-medium text-slate-700" data-i18n="docs.overviewPdfEn">Übersicht MovieDoc Themen - Englisch</span>
+          <span class="text-xs text-slate-400 flex-shrink-0">PDF · 2.3 MiB</span>
+        </a>
+      </div>
 
       <div class="bg-white border border-slate-200 rounded-2xl p-6 lg:p-10 shadow-sm">
         <p class="text-slate-600 leading-relaxed mb-6" data-i18n="docs.listIntro">
@@ -389,6 +395,7 @@
           <a href="index.html#training" class="hover:text-slate-900 transition-colors" data-i18n="nav.training">Weiterbildung</a>
           <a href="index.html#features" class="hover:text-slate-900 transition-colors" data-i18n="nav.product">Produkt</a>
           <a href="dokumentation.html" class="hover:text-slate-900 transition-colors" data-i18n="nav.docs">Dokumentation</a>
+          <a href="kontakt.html" class="hover:text-slate-900 transition-colors" data-i18n="nav.contact">Kontakt</a>
           <a href="https://wirthsim.com" target="_blank" rel="noopener" class="hover:text-slate-900 transition-colors">wirthsim.com</a>
         </nav>
 

@@ -46,7 +46,7 @@ jobs:
           if git clone --branch gh-pages --depth 1 "$REPO" site 2>/dev/null; then
             echo "gh-pages checked out"
           else
-            echo "gh-pages does not exist yet — creating it"
+            echo "gh-pages does not exist yet - creating it"
             git clone --depth 1 "$REPO" site
             cd site
             git checkout --orphan gh-pages

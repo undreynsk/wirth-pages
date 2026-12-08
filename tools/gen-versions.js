@@ -3,7 +3,7 @@
    Every snapshot folder carries a meta.json written at deploy time:
        { "label": "v3-2026-08-11", "sha": "...", "date": "2026-08-11T09:12:00Z" }
 
-   For each snapshot the page lists the commits it introduced — everything
+   For each snapshot the page lists the commits it introduced - everything
    after the previous snapshot up to and including the snapshot's own commit.
    Commit subjects are shown as one-liners; those with a body get a <details>
    so the page stays scannable.
@@ -75,7 +75,7 @@ function renderCommits(list) {
   return '<ul class="commits">' + list.map(c => {
     const head = `<span class="sha">${esc(c.sha)}</span> ${esc(c.subject)}`;
     if (!c.body) return `<li>${head}</li>`;
-    // open by default — the reader collapses what they don't need
+    // open by default - the reader collapses what they don't need
     return `<li><details open><summary>${head}</summary><pre>${esc(c.body)}</pre></details></li>`;
   }).join('') + '</ul>';
 }
@@ -87,8 +87,8 @@ function renderSnapshot(s) {
   <section class="ver">
     <h3><a href="v/${esc(s.label)}/">${esc(s.label)}</a> <small>${meta}</small></h3>
     <p class="links">
-      <a href="v/${esc(s.label)}/vs2/">VS2 — dunkel</a>
-      <a href="v/${esc(s.label)}/vs3/">VS3 — hell</a>
+      <a href="v/${esc(s.label)}/vs2/">VS2 - dunkel</a>
+      <a href="v/${esc(s.label)}/vs3/">VS3 - hell</a>
     </p>
     ${renderCommits(s.commits || [])}
   </section>`;
@@ -100,7 +100,7 @@ const html = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>WirthSim — Versionen</title>
+<title>WirthSim - Versionen</title>
 <style>
   body { font: 16px/1.6 system-ui, -apple-system, sans-serif; max-width: 52rem;
          margin: 0 auto; padding: 3rem 1.5rem 6rem; color: #0f172a; background:#fff; }
@@ -128,15 +128,15 @@ const html = `<!doctype html>
 </head>
 <body>
 
-<h1>WirthSim — Versionen</h1>
+<h1>WirthSim - Versionen</h1>
 <p class="lead">Eingefrorene Stände der Website. Zu jeder Version die Änderungen seit der vorherigen.</p>
 
 <h2>Aktuell</h2>
 <section class="ver">
   <h3><a href="./">Letzter Stand</a> <small>master</small></h3>
   <p class="links">
-    <a href="vs2/">VS2 — dunkel</a>
-    <a href="vs3/">VS3 — hell</a>
+    <a href="vs2/">VS2 - dunkel</a>
+    <a href="vs3/">VS3 - hell</a>
   </p>
   ${renderCommits(headCommits)}
 </section>

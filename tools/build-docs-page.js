@@ -1,23 +1,20 @@
 /* Generates vs2/dokumentation.html and vs3/dokumentation.html.
 
-   The header, footer and CSS are lifted verbatim from the matching index.html,
-   so the two pages can never drift apart: after editing the header on the
-   landing page, re-run this script.
+   Header, footer and CSS come from the shared shell, which lifts them out of
+   the matching index.html; only the <main> content below is specific to the
+   documentation page. After editing the header on the landing page, re-run:
 
        node tools/build-docs-page.js
 
-   Only the <main> content below is specific to the documentation page.
-   Archives are NOT stored in this repository — every link points straight at
+   Archives are NOT stored in this repository - every link points straight at
    wirthsim.com, exactly like the download links on the landing page. */
 
-const fs = require('fs');
-const path = require('path');
+const { shell, write } = require('./lib/page-shell');
 
-const ROOT = path.join(__dirname, '..');
 const BASE = 'https://wirthsim.com/files/theme-src';
 
 /* Topic list and file sizes as published on wirthsim.com (checked 10/Aug/26).
-   Titles stay German in every language — they are the archive names. */
+   Titles stay German in every language - they are the archive names. */
 const TOPICS = [
   ['1. WirthSim Basis', '1.WirthSim Basis.zip', '7.2 MiB'],
   ['2. WirthSim Handhabung - Basis', '2.WirthSim Handhabung - Basis.zip', '82.2 MiB'],
@@ -35,6 +32,13 @@ const TOPICS = [
   ['12. WirthSim Projekte - Systeme - Lagersysteme', '12.WirthSim Projekte - Systeme - Lagersysteme.zip', '82.5 MiB'],
   ['12. WirthSim Projekte - Systeme - Shuttle', '12.WirthSim Projekte - Systeme - Shuttle.zip', '45.3 MiB'],
   ['12. WirthSim Projekte - Systeme - Sorter und Produktion', '12.WirthSim Projekte - Systeme - Sorter und Produktion.zip', '68.9 MiB']
+];
+
+/* The topic overview in both document languages, offered whatever the site
+   language: [i18n key, German label, file in assets/, size]. */
+const OVERVIEWS = [
+  ['docs.overviewPdfDe', 'Übersicht MovieDoc Themen - Deutsch', 'MovieDoc_v1.7.0_german.pdf', '2.1 MiB'],
+  ['docs.overviewPdfEn', 'Übersicht MovieDoc Themen - Englisch', 'MovieDoc_v1.7.0_english.pdf', '2.3 MiB']
 ];
 
 const THEMES = {
@@ -84,16 +88,15 @@ function main(t) {
       <div class="${t.badge}" data-i18n="docs.badge">Dokumentation</div>
       <h1 class="${t.title}" data-i18n="docs.title">WirthSim <span class="gradient-text">MovieDoc</span></h1>
 
-      <p class="${t.text} mb-8" data-i18n="docs.desc">
-        WirthSim MovieDoc beinhaltet ca. 100 Kurzfilme und erläutert in diesen anschaulich
-        die Erstellung von Layouts. Jeder MovieDoc Film dauert zwischen 2-4 Minuten.
-      </p>
+      <p class="${t.text} mb-8" data-i18n="docs.desc">WirthSim MovieDoc beinhaltet ca. 100 Kurzfilme und erläutert in diesen anschaulich die Erstellung von Layouts. Jedes Thema bzw. Layout startet auf einem «weissen Papier». Die Erstellung von Simulationsmodellen beginnt meist mit der Platzierung des ersten Förderers auf dem Layout (Grid) und wird direkt von der Bildschirmoberfläche abgefilmt. Den Anwendern von WirthSim wird durch dieses Vorgehen jeder einzelne Schritt bis zur lauffähigen Simulation bzw. Emulation aufgezeigt. Die Filme können jederzeit angehalten bzw. zu einer bestimmten Filmsequenz vor- oder zurückgespult werden. Jeder MovieDoc Film dauert zwischen 2-4 Minuten.</p>
 
-      <a href="${url('Dokumentation/MovieDoc v1.6.0.pdf')}" target="_blank" rel="noopener" class="${t.pdfRow} mb-12">
-        <svg class="${t.icon}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">${ICON_PDF}</svg>
-        <span data-i18n="docs.overviewPdf">Übersicht MovieDoc Themen</span>
-        <span class="${t.rowMeta}">PDF · 2.5 MiB</span>
-      </a>
+      <div class="space-y-2 mb-12">
+${OVERVIEWS.map(([key, label, file, size]) => `        <a href="../assets/${file}" target="_blank" rel="noopener" class="${t.row}">
+          <svg class="${t.icon}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">${ICON_PDF}</svg>
+          <span class="${t.rowText}" data-i18n="${key}">${label}</span>
+          <span class="${t.rowMeta}">PDF · ${size}</span>
+        </a>`).join('\n')}
+      </div>
 
       <div class="${t.card}">
         <p class="${t.text} mb-6" data-i18n="docs.listIntro">
@@ -117,31 +120,9 @@ ${rows}
 }
 
 for (const variant of ['vs2', 'vs3']) {
-  const src = fs.readFileSync(path.join(ROOT, variant, 'index.html'), 'utf8');
-
-  const heroAt = src.indexOf('  <!-- ─────────────────────── HERO');
-  const footerAt = src.indexOf('  <!-- ─────────────────────── FOOTER');
-  if (heroAt < 0 || footerAt < 0) throw new Error('markers not found in ' + variant + '/index.html');
-
-  let head = src.slice(0, heroAt);
-  let tail = src.slice(footerAt);
-
-  // Anchors have to point back at the landing page from a separate document
-  const relink = (s) => s
-    .replace(/href="#"/g, 'href="index.html"')
-    .replace(/href="#(features|screenshot|training|news|about|download)"/g, 'href="index.html#$1"');
-
-  head = relink(head)
-    .replace('<html lang="de">', '<html lang="de" data-i18n-title="docs.metaTitle">')
-    .replace(/<title>[^<]*<\/title>/, '<title>WirthSim MovieDoc — Dokumentation</title>')
-    // The language switcher uses href="#" as a no-op; relink must not break it
-    .replace(/(data-lang-option="[a-z]{2}"[^>]*)href="index\.html"/g, '$1href="#"')
-    .replace(/href="index\.html"(\s+data-lang-option)/g, 'href="#"$1');
-
-  tail = relink(tail)
-    // No form on this page
-    .replace(/\s*<script src="\.\.\/download-form\.js"><\/script>/, '');
-
-  fs.writeFileSync(path.join(ROOT, variant, 'dokumentation.html'), head + main(THEMES[variant]) + tail);
-  console.log('written', variant + '/dokumentation.html');
+  const { head, tail } = shell(variant, {
+    titleKey: 'docs.metaTitle',
+    title: 'WirthSim MovieDoc - Dokumentation'
+  });
+  write(variant, 'dokumentation.html', head, main(THEMES[variant]), tail);
 }
