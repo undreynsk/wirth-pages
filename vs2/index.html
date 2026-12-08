@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WirthSim — Logistik Simulation Software</title>
+  <title>WirthSim - Logistik Simulation Software</title>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-YXCQMW2BWN"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -143,18 +143,18 @@
     [data-lang-menu].open { display: block; }
     [data-lang-option][aria-current="true"] { color: #60a5fa; font-weight: 600; }
 
-    /* Download form (inline) */
-    [data-download-form] input,
-    [data-download-form] textarea {
+    /* Mail forms: the download gate and the contact page */
+    [data-mailform] input,
+    [data-mailform] textarea {
       background: rgba(255,255,255,0.04);
       border: 1px solid rgba(255,255,255,0.12);
       color: #fff;
       transition: border-color 0.2s, background 0.2s;
     }
-    [data-download-form] input::placeholder,
-    [data-download-form] textarea::placeholder { color: #64748b; }
-    [data-download-form] input:focus,
-    [data-download-form] textarea:focus {
+    [data-mailform] input::placeholder,
+    [data-mailform] textarea::placeholder { color: #64748b; }
+    [data-mailform] input:focus,
+    [data-mailform] textarea:focus {
       outline: none;
       border-color: #60a5fa;
       background: rgba(255,255,255,0.07);
@@ -202,6 +202,7 @@
           <a href="#features" class="nav-link hover:text-white transition-colors" data-i18n="nav.product">Produkt</a>
           <a href="dokumentation.html" class="nav-link hover:text-white transition-colors" data-i18n="nav.docs">Dokumentation</a>
           <a href="#about" class="nav-link hover:text-white transition-colors" data-i18n="nav.about">Wirthsim</a>
+          <a href="kontakt.html" class="nav-link hover:text-white transition-colors" data-i18n="nav.contact">Kontakt</a>
         </nav>
 
         <!-- CTA + Language + Burger -->
@@ -250,6 +251,7 @@
         <a href="#features" class="hover:text-white transition-colors" data-i18n="nav.product">Produkt</a>
         <a href="dokumentation.html" class="hover:text-white transition-colors" data-i18n="nav.docs">Dokumentation</a>
           <a href="#about" class="hover:text-white transition-colors" data-i18n="nav.about">Wirthsim</a>
+        <a href="kontakt.html" class="hover:text-white transition-colors" data-i18n="nav.contact">Kontakt</a>
         <a href="#download" class="btn-primary px-5 py-2.5 rounded-xl text-white text-center" data-i18n="nav.download">Download</a>
       </div>
     </div>
@@ -266,11 +268,10 @@
         </h1>
 
         <p class="text-lg text-slate-400 leading-relaxed mb-10 max-w-2xl" data-i18n="hero.desc">
-          Die Freeware WirthSim Professional dient der Simulation von automatischen
-          Logistiksystemen. Diese ist modular aufgebaut und erlaubt es jedem Anwender
-          oder Anwenderin ohne Kenntnisse einer Script- oder Programmiersprache
-          umfangreiche Logistiksysteme auf mehreren Ebenen (übereinander liegend)
-          oder mehreren Stockwerken abzubilden.
+          Die Freeware WirthSim dient der Simulation von automatischen
+          Logistiksystemen. Diese ist modular aufgebaut und erlaubt es Personen
+          ohne Kenntnisse einer Script- oder Programmiersprache umfangreiche
+          Logistiksysteme auf mehreren Ebenen bzw. Stockwerken abzubilden.
         </p>
 
         <div class="flex flex-wrap gap-4">
@@ -327,12 +328,22 @@
             <div class="w-3 h-3 rounded-full bg-yellow-500/70"></div>
             <div class="w-3 h-3 rounded-full bg-green-500/70"></div>
             <div class="ml-4 flex-1 bg-[#0d1117] rounded-md px-4 py-1 text-xs text-slate-500 max-w-sm">
-              WirthSim Professional <span data-version></span>
+              WirthSim <span data-version></span>
             </div>
           </div>
           <img
             src="https://wirthsim.com/files/theme-src/WirthSim_Images/WirthSim_Ansicht.JPG"
             alt="WirthSim Software Ansicht"
+            class="w-full block"
+          />
+        </div>
+
+        <!-- Second view: no chrome bar, so it reads as another view of the same window -->
+        <div class="relative screenshot-wrap rounded-2xl overflow-hidden mt-6">
+          <img
+            src="../assets/wirthsim-3d-ansicht.png"
+            alt="WirthSim 3D Sicht"
+            loading="lazy"
             class="w-full block"
           />
         </div>
@@ -378,15 +389,8 @@
             mittels Skype durch den Erfinder der Anwendung
             <strong class="font-semibold">Hermann Wirth</strong> durchgeführt.
           </p>
-          <p class="text-slate-400 text-sm leading-relaxed mb-4" data-i18n="training.p1">
-            <strong class="font-semibold">Schulungen:</strong> Die Schulungen dienen primär
-            der Vermittlung von Wissen über die automatisierte Intralogistik. Dies hinsichtlich
-            der Abbildung in einem virtuellen Umfeld.
-          </p>
-          <p class="text-slate-400 text-sm leading-relaxed mb-8" data-i18n="training.p2">
-            <strong class="font-semibold">Daten:</strong> Kurse finden nach vorheriger
-            Vereinbarung primär per Skype, Teams etc. statt.
-          </p>
+          <p class="text-slate-400 text-sm leading-relaxed mb-4" data-i18n="training.p1"><strong class="font-semibold">Schulungen:</strong> Die Schulungen dienen primär der Vermittlung von Wissen über die automatisierte Intralogistik. Dies hinsichtlich der Abbildung in einem virtuellen Umfeld. Die Teilnehmer sollen befähigt werden, dieses Wissen anschliessend selbständig in der Materialflusssimulation WirthSim abzubilden. In der Regel wird die Kurszeit zu 1/3 durch Praxiswissen und zu 2/3 bzgl. dem Handling der WirthSim Anwendung belegt.</p>
+          <p class="text-slate-400 text-sm leading-relaxed mb-8" data-i18n="training.p2"><strong class="font-semibold">Daten:</strong> Kurse finden nach vorheriger Vereinbarung primär per Skype, Teams etc. statt. Der Zeitbedarf und die Kosten richten sich nach den gewünschten Ausbildungsmodulen und den Ausbildungszielen. <a href="kontakt.html" class="link-inline">Kontaktieren Sie uns</a>, wir unterbreiten Ihnen gerne ein Angebot.</p>
           <ul class="space-y-4 mb-10">
             <li class="flex items-start gap-3">
               <div class="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -394,7 +398,7 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
                 </svg>
               </div>
-              <span class="text-slate-300" data-i18n="training.li1">Direkt vom Entwickler — persönliche Betreuung</span>
+              <span class="text-slate-300" data-i18n="training.li1">Direkt vom Entwickler - persönliche Betreuung</span>
             </li>
             <li class="flex items-start gap-3">
               <div class="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -402,7 +406,7 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
                 </svg>
               </div>
-              <span class="text-slate-300" data-i18n="training.li2">Online via Skype — von überall aus zugänglich</span>
+              <span class="text-slate-300" data-i18n="training.li2">Online via Skype - von überall aus zugänglich</span>
             </li>
             <li class="flex items-start gap-3">
               <div class="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -410,10 +414,10 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
                 </svg>
               </div>
-              <span class="text-slate-300" data-i18n="training.li3">Vollständig kostenlos — keine versteckten Gebühren</span>
+              <span class="text-slate-300" data-i18n="training.li3">Vollständig kostenlos - keine versteckten Gebühren</span>
             </li>
           </ul>
-          <a href="mailto:info@wirthsim.com" class="btn-primary inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-white">
+          <a href="kontakt.html" class="btn-primary inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-white">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
             </svg>
@@ -453,7 +457,7 @@
                 </div>
               </div>
             </div>
-            <div class="mt-6 glass rounded-xl p-4 flex items-center gap-3">
+            <a href="kontakt.html" class="mt-6 glass rounded-xl p-4 flex items-center gap-3 hover:bg-white/5 transition-colors">
               <div class="w-9 h-9 rounded-full bg-blue-500/20 flex items-center justify-center">
                 <svg class="w-5 h-5 text-blue-400" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
@@ -464,7 +468,7 @@
                 <div class="text-xs text-slate-400" data-i18n="training.skypeLabel">Kontakt via Skype</div>
                 <div class="text-sm font-semibold text-white" data-i18n="training.skypeAction">Jetzt Termin vereinbaren</div>
               </div>
-            </div>
+            </a>
           </div>
         </div>
 
@@ -488,24 +492,6 @@
 
         <div class="glass feature-card rounded-2xl p-5 sm:p-8">
           <div class="flex items-start gap-5">
-            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center flex-shrink-0 font-bold text-xs">1.6.0</div>
-            <div class="flex-1">
-              <div class="flex items-center gap-3 mb-2 flex-wrap">
-                <h3 class="font-bold text-lg" data-i18n="news.r1Title">Release 1.6.0</h3>
-              </div>
-              <p class="text-slate-400 leading-relaxed" data-i18n="news.r1Desc">
-                Ab dem Release 1.6.0 wurden die Einschränkungen für die private Nutzung aufgehoben.
-                Es freut uns, den weltweit über <strong class="font-semibold">10.000 WirthSim-Anwendern</strong> unser
-                Produkt nun uneingeschränkt zur Verfügung zu stellen. Die Freeware WirthSim
-                Professional enthält bzgl. dem Umfang und der max. Anzahl von Elementen
-                keine Einschränkungen mehr.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="glass feature-card rounded-2xl p-5 sm:p-8">
-          <div class="flex items-start gap-5">
             <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center flex-shrink-0">
               <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/>
@@ -514,7 +500,7 @@
             <div class="flex-1">
               <h3 class="font-bold text-lg mb-2" data-i18n="news.r2Title">Weltweite Verbreitung</h3>
               <p class="text-slate-400 leading-relaxed" data-i18n="news.r2Desc">
-                WirthSim Professional wird von über 10.000 Anwendern weltweit eingesetzt —
+                WirthSim wird von über 10.000 Anwendern weltweit eingesetzt -
                 in Industrie, Bildungseinrichtungen und Forschungsprojekten.
               </p>
             </div>
@@ -530,11 +516,11 @@
             </div>
             <div class="flex-1">
               <div class="flex items-center gap-3 mb-2 flex-wrap">
-                <h3 class="font-bold text-lg" data-i18n="news.r3Title">Release 1.7.0</h3>
-                <span class="bg-white/5 text-slate-400 text-xs font-semibold px-3 py-1 rounded-full" data-i18n="news.r3Date">12.10.2021</span>
+                <h3 class="font-bold text-lg" data-i18n="news.r3Title">Release 1.7.3</h3>
+                <span class="bg-white/5 text-slate-400 text-xs font-semibold px-3 py-1 rounded-full" data-i18n="news.r3Date">15.05.2026</span>
               </div>
               <p class="text-slate-400 leading-relaxed" data-i18n="news.r3Desc">
-                Die neue Version 1.7.0 enthält diverse Anpassungen bzgl. der Darstellung,
+                Die neue Version 1.7.3 enthält diverse Anpassungen bzgl. der Darstellung,
                 3D und Excel In- und Exporte. Zudem ist diese signiert und enthält diverse
                 Verbesserungen bzgl. dem Installationsprozess.
               </p>
@@ -559,7 +545,7 @@
           <span class="gradient-text">Logistiksimulation</span> brauchen
         </h2>
         <p class="text-slate-400 max-w-3xl mx-auto" data-i18n="features.desc">
-          WirthSim Professional ist eine kostenlose Simulations-Software und ermöglicht
+          WirthSim ist eine kostenlose Simulations-Software und ermöglicht
           Materialflüsse basierend auf automatischen Transportsystemen detailliert und
           ohne jegliche Softwarekenntnisse abzubilden. Diese unterstützt innert Stunden
           die Erstellung von nicht detaillierten Layouts für die Vertriebsphase sowie
@@ -580,7 +566,7 @@
           <h3 class="font-bold text-lg mb-2" data-i18n="feat1.title">Modularer Aufbau</h3>
           <p class="text-slate-400 text-sm leading-relaxed" data-i18n="feat1.desc">
             Flexibel zusammenstellbare Komponenten ermöglichen die Modellierung
-            beliebig komplexer Logistiksysteme — ganz ohne Programmierkenntnisse.
+            beliebig komplexer Logistiksysteme - ganz ohne Programmierkenntnisse.
           </p>
         </div>
 
@@ -607,7 +593,7 @@
           </div>
           <h3 class="font-bold text-lg mb-2" data-i18n="feat3.title">Automatische Systeme</h3>
           <p class="text-slate-400 text-sm leading-relaxed" data-i18n="feat3.desc">
-            Speziell entwickelt für die Simulation automatischer Logistiksysteme —
+            Speziell entwickelt für die Simulation automatischer Logistiksysteme -
             Förderbänder, Sortiersysteme, Lager und mehr.
           </p>
         </div>
@@ -621,7 +607,7 @@
           </div>
           <h3 class="font-bold text-lg mb-2" data-i18n="feat4.title">Vollständig kostenlos</h3>
           <p class="text-slate-400 text-sm leading-relaxed" data-i18n="feat4.desc">
-            WirthSim Professional ist Freeware — ohne Einschränkungen, ohne
+            WirthSim ist Freeware - ohne Einschränkungen, ohne
             versteckte Kosten, für private und kommerzielle Nutzung.
           </p>
         </div>
@@ -649,7 +635,7 @@
           </div>
           <h3 class="font-bold text-lg mb-2" data-i18n="feat6.title">Bewährt &amp; Zuverlässig</h3>
           <p class="text-slate-400 text-sm leading-relaxed" data-i18n="feat6.desc">
-            Über 10.000 Anwender weltweit vertrauen auf WirthSim Professional
+            Über 10.000 Anwender weltweit vertrauen auf WirthSim
             für ihre Simulations- und Planungsaufgaben.
           </p>
         </div>
@@ -720,12 +706,12 @@
         <div class="space-y-2">
           <a href="../assets/All_WirthSim_v1.7.0_german.pdf" target="_blank" rel="noopener" class="flex items-center gap-3 px-4 py-3 rounded-xl glass hover:bg-white/5 transition-colors">
             <svg class="w-5 h-5 text-blue-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            <span class="flex-1 text-sm font-medium text-slate-200" data-i18n="support.pdfDe">Detaillierte Produkteübersicht inkl. allen Funktionselementen — Deutsch</span>
+            <span class="flex-1 text-sm font-medium text-slate-200" data-i18n="support.pdfDe">Detaillierte Produkteübersicht inkl. allen Funktionselementen - Deutsch</span>
             <span class="text-xs text-slate-500 flex-shrink-0">PDF · 3.2 MiB</span>
           </a>
           <a href="../assets/All_WirthSim_v1.7.0_english.pdf" target="_blank" rel="noopener" class="flex items-center gap-3 px-4 py-3 rounded-xl glass hover:bg-white/5 transition-colors">
             <svg class="w-5 h-5 text-blue-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            <span class="flex-1 text-sm font-medium text-slate-200" data-i18n="support.pdfEn">Detaillierte Produkteübersicht inkl. allen Funktionselementen — Englisch</span>
+            <span class="flex-1 text-sm font-medium text-slate-200" data-i18n="support.pdfEn">Detaillierte Produkteübersicht inkl. allen Funktionselementen - Englisch</span>
             <span class="text-xs text-slate-500 flex-shrink-0">PDF · 3.2 MiB</span>
           </a>
         </div>
@@ -749,11 +735,10 @@
           </h2>
           <p class="text-slate-400 leading-relaxed mb-4" data-i18n="about.p1">
             Die Entwicklung der WirthSim Anwendung startete im Jahr 2004 und benötigte
-            vier Jahre.
-          </p>
-          <p class="text-slate-400 leading-relaxed mb-4" data-i18n="about.p2">
-            Die Entwicklungskosten konnten durch Lizenzverkäufe innerhalb von zwei
-            Jahren wieder eingespielt werden.
+            vier Jahre. Diese wurde durch ein Team von vier Software Ing. und einem
+            Mathematiker in ca. 25'000 Arbeitsstunden entwickelt. Die Freeware
+            (WirthSim Standard) wurde seit 2009 weit über 10'000 mal von unserer
+            Webseite heruntergeladen.
           </p>
           <p class="text-slate-400 leading-relaxed mb-4" data-i18n="about.p3">
             Im Jahr 2017 haben wir uns entschieden, die Anwendung ohne Limitierungen
@@ -761,7 +746,7 @@
           </p>
           <p class="text-slate-400 leading-relaxed" data-i18n="about.p4">
             Bei Fragen oder Anregungen stehen wir Ihnen mittels dem
-            <a href="#download" class="link-inline">Kontaktformular</a> gerne zur Verfügung.
+            <a href="kontakt.html" class="link-inline">Kontaktformular</a> gerne zur Verfügung.
           </p>
         </div>
 
@@ -804,19 +789,25 @@
         Jetzt <span class="gradient-text">kostenlos</span><br>herunterladen
       </h2>
       <p class="text-slate-400 text-lg max-w-xl mx-auto mb-12" data-i18n="download.desc">
-        WirthSim Professional — vollständig frei, ohne Registrierung,
+        WirthSim - vollständig frei, ohne Registrierung,
         für die private und kommerzielle Nutzung.
       </p>
 
-      <div class="glass-light rounded-3xl p-5 sm:p-8 mb-10 max-w-lg mx-auto">
+      <div data-form-root class="glass-light rounded-3xl p-5 sm:p-8 mb-10 max-w-lg mx-auto">
         <!-- STATE: FORM (inline) -->
         <div data-state-form class="text-left">
           <h3 class="text-lg font-bold mb-1" data-i18n="form.title">Vor dem Download</h3>
-          <p class="text-slate-400 text-sm mb-5" data-i18n="form.desc">Bitte füllen Sie das Formular aus.</p>
+          <p class="text-slate-400 text-sm mb-5" data-i18n="form.desc">Bitte füllen Sie das Formular aus - so wissen wir, wer WirthSim nutzt. Anschließend stehen Ihnen alle Dateien zur Verfügung.</p>
 
-          <div class="text-slate-300 text-sm mb-6 leading-relaxed" data-i18n="form.intro">Laden Sie hier nach der Registration die Anwendung kostenfrei herunter.</div>
+          <div class="text-slate-300 text-sm mb-6 leading-relaxed" data-i18n="form.intro">Laden Sie hier nach der Registration die Anwendung inkl. der Beispielanwendungen kostenfrei herunter. Nach der Installation steht Ihnen WirthSim uneingeschränkt zur Verfügung.<br><br>Unterstützte Windows Betriebssysteme sind:<br>- Windows 10 &amp; 11<br><br>Bei Fragen wenden Sie sich bitte mittels des <a href="kontakt.html" class="link-inline">Kontaktformulars</a> an unseren Support. Danke</div>
 
-          <form data-download-form novalidate class="space-y-4">
+          <p class="mb-6 flex items-center gap-2 text-xs text-slate-400">
+            <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+            <span data-i18n="contact.linkedinIntro">Sie können mich auch über LinkedIn kontaktieren:</span>
+            <a href="https://www.linkedin.com/in/wirthsim/" target="_blank" rel="noopener" class="link-inline" data-i18n="contact.linkedin">Kontakt Linkedin</a>
+          </p>
+
+          <form data-mailform="download" novalidate class="space-y-4">
             <!-- honeypot (hidden from humans) -->
             <input type="text" name="botcheck" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
 
@@ -856,8 +847,9 @@
               <span data-label-sending class="hidden" data-i18n="form.sending">Wird gesendet…</span>
             </button>
 
-            <p class="text-xs text-slate-500 text-center leading-relaxed" data-i18n="form.privacy">Ihre Daten werden ausschließlich zur Kontaktaufnahme verwendet.</p>
+            <p class="text-xs text-slate-500 text-center leading-relaxed" data-i18n="form.privacy">Ihre Daten werden ausschließlich zur Kontaktaufnahme verwendet und nicht an Dritte weitergegeben.</p>
           </form>
+
         </div>
 
         <!-- STATE: SUCCESS / FILE LIST (inline) -->
@@ -875,7 +867,7 @@
           <div class="space-y-2">
             <a data-download download rel="noopener" class="flex items-center gap-3 px-4 py-3.5 rounded-xl btn-primary text-white font-semibold">
               <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-              <span class="flex-1 text-sm" data-i18n="form.fileMain">WirthSim Professional — Installer (Windows)</span>
+              <span class="flex-1 text-sm" data-i18n="form.fileMain">WirthSim - Installer (Windows)</span>
               <span class="text-xs opacity-80" data-version></span>
             </a>
             <a href="https://wirthsim.com/files/theme-src/Download/Download_GR.zip" download rel="noopener" class="flex items-center gap-3 px-4 py-3 rounded-xl glass hover:bg-white/5 transition-colors">
@@ -919,6 +911,7 @@
           <a href="#training" class="hover:text-white transition-colors" data-i18n="nav.training">Weiterbildung</a>
           <a href="#features" class="hover:text-white transition-colors" data-i18n="nav.product">Produkt</a>
           <a href="dokumentation.html" class="hover:text-white transition-colors" data-i18n="nav.docs">Dokumentation</a>
+          <a href="kontakt.html" class="hover:text-white transition-colors" data-i18n="nav.contact">Kontakt</a>
           <a href="https://wirthsim.com" target="_blank" rel="noopener" class="hover:text-white transition-colors">wirthsim.com</a>
         </nav>
 
@@ -960,7 +953,7 @@
   <!-- Shared i18n dictionary + language switcher -->
   <script src="../i18n.js"></script>
   <!-- Download gate form (Web3Forms) -->
-  <script src="../download-form.js"></script>
+  <script src="../forms.js"></script>
 
 </body>
 </html>

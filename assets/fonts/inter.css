@@ -1,4 +1,4 @@
-/* Inter, self-hosted — replaces the <link> to fonts.googleapis.com.
+/* Inter, self-hosted - replaces the <link> to fonts.googleapis.com.
    Loading the font from Google made every visitor's browser contact Google
    and hand over its IP address; LG München I awarded damages over exactly
    that in 2022. Serving the files ourselves removes the request entirely
@@ -12,7 +12,7 @@
    the Russian version adds cyrillic. Chinese has no Inter glyphs and falls
    back to the system font, exactly as it did before.
 
-   Italic is not included — the markup never uses it. */
+   Italic is not included - the markup never uses it. */
 
 /* cyrillic-ext */
 @font-face {

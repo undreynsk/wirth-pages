@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="de" data-i18n-title="contact.metaTitle">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WirthSim - Kontakt</title>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YXCQMW2BWN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YXCQMW2BWN');
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/fonts/inter.css">
+
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; }
+
+    /* Mesh gradient background */
+    .hero-bg {
+      background: #0a0f1e;
+      background-image:
+        radial-gradient(ellipse 80% 60% at 20% 30%, rgba(37,99,235,0.35) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 70%, rgba(99,38,177,0.25) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 50% 90%, rgba(6,182,212,0.15) 0%, transparent 50%);
+    }
+
+    /* Glassmorphism card */
+    .glass {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .glass-light {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Glow button */
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      box-shadow: 0 0 30px rgba(37,99,235,0.4);
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 0 50px rgba(37,99,235,0.6);
+      transform: translateY(-2px);
+    }
+
+    /* Animated grid lines */
+    .grid-lines {
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* Feature card hover */
+    .feature-card {
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .feature-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(96,165,250,0.3);
+      background: rgba(255,255,255,0.08);
+      box-shadow: 0 20px 60px rgba(37,99,235,0.15);
+    }
+
+    /* Screenshot glow */
+    .screenshot-wrap {
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.1),
+        0 25px 80px rgba(37,99,235,0.3),
+        0 0 100px rgba(99,38,177,0.15);
+    }
+
+    /* Inline link inside translated paragraphs */
+    .link-inline {
+      color: #60a5fa;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .link-inline:hover { color: #93c5fd; }
+
+    /* Nav link underline effect */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #2563eb, #7c3aed);
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    /* Section fade-in animation */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.7s ease forwards; }
+
+    /* Floating orbs */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50%       { transform: translateY(-20px) scale(1.05); }
+    }
+    .orb { animation: float 6s ease-in-out infinite; }
+    .orb-2 { animation: float 8s ease-in-out infinite 1s; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0f1e; }
+    ::-webkit-scrollbar-thumb { background: #2563eb; border-radius: 3px; }
+
+    /* Mobile menu */
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: block; }
+
+    /* Language switcher dropdown */
+    [data-lang-menu] { display: none; }
+    [data-lang-menu].open { display: block; }
+    [data-lang-option][aria-current="true"] { color: #60a5fa; font-weight: 600; }
+
+    /* Mail forms: the download gate and the contact page */
+    [data-mailform] input,
+    [data-mailform] textarea {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #fff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    [data-mailform] input::placeholder,
+    [data-mailform] textarea::placeholder { color: #64748b; }
+    [data-mailform] input:focus,
+    [data-mailform] textarea:focus {
+      outline: none;
+      border-color: #60a5fa;
+      background: rgba(255,255,255,0.07);
+    }
+
+    @media (max-width: 1023px) {
+      section[id] { padding-top: 3rem; padding-bottom: 3rem; }
+    }
+  </style>
+</head>
+
+<body class="bg-[#0a0f1e] text-white overflow-x-hidden">
+
+  <!-- FLOATING ORB DECORATIONS -->
+  <div class="fixed pointer-events-none inset-0 overflow-hidden z-0">
+    <div class="orb absolute top-1/4 left-1/6 w-80 h-80 rounded-full bg-blue-600/10 blur-3xl"></div>
+    <div class="orb-2 absolute top-2/3 right-1/5 w-96 h-96 rounded-full bg-purple-600/8 blur-3xl"></div>
+  </div>
+
+  <!-- ─────────────────────── HEADER ─────────────────────── -->
+  <header class="fixed top-0 left-0 right-0 z-50 border-b border-white/5" style="background:rgba(10,15,30,0.85);backdrop-filter:blur(20px);">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-4">
+
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-3 group">
+          <img
+            src="https://wirthsim.com/files/theme-src/images/logo/WirthSim_Logo.png"
+            alt="WirthSim Logo"
+            class="h-9 w-auto"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="hidden w-9 h-9 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 items-center justify-center font-bold text-lg">W</div>
+          <div>
+            <div class="font-bold text-lg tracking-tight text-white">WirthSim</div>
+            <div class="text-xs text-slate-400 leading-none" data-i18n="header.tagline">Logistik Simulation</div>
+          </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-300">
+          <a href="index.html" class="nav-link hover:text-white transition-colors" data-i18n="nav.home">Home</a>
+          <a href="index.html#training" class="nav-link hover:text-white transition-colors" data-i18n="nav.training">Weiterbildung</a>
+          <a href="index.html#news" class="nav-link hover:text-white transition-colors" data-i18n="nav.news">Neuigkeiten</a>
+          <a href="index.html#features" class="nav-link hover:text-white transition-colors" data-i18n="nav.product">Produkt</a>
+          <a href="dokumentation.html" class="nav-link hover:text-white transition-colors" data-i18n="nav.docs">Dokumentation</a>
+          <a href="index.html#about" class="nav-link hover:text-white transition-colors" data-i18n="nav.about">Wirthsim</a>
+          <a href="kontakt.html" class="nav-link hover:text-white transition-colors" data-i18n="nav.contact">Kontakt</a>
+        </nav>
+
+        <!-- CTA + Language + Burger -->
+        <div class="flex items-center gap-2 sm:gap-4">
+          <a href="index.html#download" class="hidden sm:inline-flex btn-primary px-5 py-2.5 rounded-xl text-sm font-semibold text-white" data-i18n="nav.download">
+            Download
+          </a>
+
+          <!-- Language switcher -->
+          <div class="relative">
+            <button data-lang-toggle class="flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors" aria-label="Sprache / Language">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/>
+              </svg>
+              <span data-lang-current>DE</span>
+              <svg class="w-3 h-3 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div data-lang-menu class="absolute right-0 mt-2 w-40 py-1 rounded-xl border border-white/10 shadow-2xl z-50" style="background:rgba(17,24,42,0.98);backdrop-filter:blur(20px);">
+              <a href="#" data-lang-option="de" class="block px-4 py-2 text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors">Deutsch</a>
+              <a href="#" data-lang-option="en" class="block px-4 py-2 text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors">English</a>
+              <a href="#" data-lang-option="fr" class="block px-4 py-2 text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors">Français</a>
+              <a href="#" data-lang-option="it" class="block px-4 py-2 text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors">Italiano</a>
+              <a href="#" data-lang-option="ru" class="block px-4 py-2 text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors">Русский</a>
+              <a href="#" data-lang-option="zh" class="block px-4 py-2 text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors">中文</a>
+            </div>
+          </div>
+
+          <button id="burger" class="lg:hidden p-2 text-slate-300 hover:text-white" aria-label="Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="lg:hidden border-t border-white/5 bg-[#0a0f1e]">
+      <div class="px-6 py-4 flex flex-col gap-4 text-sm font-medium text-slate-300">
+        <a href="index.html" class="hover:text-white transition-colors" data-i18n="nav.home">Home</a>
+        <a href="index.html#training" class="hover:text-white transition-colors" data-i18n="nav.training">Weiterbildung</a>
+        <a href="index.html#news" class="hover:text-white transition-colors" data-i18n="nav.news">Neuigkeiten</a>
+        <a href="index.html#features" class="hover:text-white transition-colors" data-i18n="nav.product">Produkt</a>
+        <a href="dokumentation.html" class="hover:text-white transition-colors" data-i18n="nav.docs">Dokumentation</a>
+          <a href="index.html#about" class="hover:text-white transition-colors" data-i18n="nav.about">Wirthsim</a>
+        <a href="kontakt.html" class="hover:text-white transition-colors" data-i18n="nav.contact">Kontakt</a>
+        <a href="index.html#download" class="btn-primary px-5 py-2.5 rounded-xl text-white text-center" data-i18n="nav.download">Download</a>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ─────────────────────── KONTAKT ─────────────────────── -->
+  <section id="contact" class="pt-32 pb-24 lg:pt-40 lg:pb-32">
+    <div class="max-w-2xl mx-auto px-6 lg:px-8">
+
+      <div class="inline-block glass rounded-full px-4 py-1.5 text-xs font-semibold text-cyan-400 tracking-wider uppercase mb-4" data-i18n="contact.badge">Kontakt</div>
+      <h1 class="text-3xl lg:text-5xl font-black mb-6" data-i18n="contact.title">Nehmen Sie <span class="gradient-text">Kontakt</span> auf</h1>
+
+      <p class="text-slate-400 leading-relaxed mb-10" data-i18n="contact.desc">
+        Bei Fragen oder Anregungen zu WirthSim stehen wir Ihnen gerne zur Verfügung.
+        Wir melden uns so rasch als möglich bei Ihnen.
+      </p>
+
+      <div data-form-root class="glass rounded-2xl p-6 lg:p-10">
+        <!-- STATE: FORM -->
+        <div data-state-form>
+          <h2 class="text-xl font-bold mb-6" data-i18n="contact.formTitle">Mitteilung senden</h2>
+
+          <p class="mb-6 flex items-center gap-2 text-sm text-slate-400">
+            <svg class="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+            <span data-i18n="contact.linkedinIntro">Sie können mich auch über LinkedIn kontaktieren:</span>
+            <a href="https://www.linkedin.com/in/wirthsim/" target="_blank" rel="noopener" class="link-inline" data-i18n="contact.linkedin">Kontakt Linkedin</a>
+          </p>
+
+          <form data-mailform="contact" novalidate class="space-y-4">
+            <!-- honeypot (hidden from humans) -->
+            <input type="text" name="botcheck" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
+
+            <div>
+              <label class="block text-sm font-medium text-slate-300 mb-1.5">
+                <span data-i18n="form.name">Name und Vorname</span> <span class="text-blue-400">*</span>
+              </label>
+              <input type="text" name="name" required class="w-full px-4 py-3 rounded-xl text-sm">
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-300 mb-1.5">
+                <span data-i18n="form.email">E-Mail</span> <span class="text-blue-400">*</span>
+              </label>
+              <input type="email" name="email" required class="w-full px-4 py-3 rounded-xl text-sm">
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-300 mb-1.5">
+                <span data-i18n="form.company">Firma</span>
+                <span class="text-slate-500 text-xs">(<span data-i18n="form.companyOpt">optional</span>)</span>
+              </label>
+              <input type="text" name="company" class="w-full px-4 py-3 rounded-xl text-sm">
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-300 mb-1.5">
+                <span data-i18n="form.message">Mitteilung</span> <span class="text-blue-400">*</span>
+              </label>
+              <textarea name="message" rows="6" required class="w-full px-4 py-3 rounded-xl text-sm resize-none"></textarea>
+            </div>
+
+            <p class="text-xs text-slate-500" data-i18n="form.required">* Pflichtfeld</p>
+
+            <button type="submit" data-submit-btn class="btn-primary w-full flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-bold text-white text-base disabled:opacity-60">
+              <span data-label-idle data-i18n="contact.submit">Mitteilung senden</span>
+              <span data-label-sending class="hidden" data-i18n="form.sending">Wird gesendet…</span>
+            </button>
+
+            <p class="text-xs text-slate-500 text-center leading-relaxed" data-i18n="form.privacy">Ihre Daten werden ausschließlich zur Kontaktaufnahme verwendet und nicht an Dritte weitergegeben.</p>
+          </form>
+        </div>
+
+        <!-- STATE: SUCCESS -->
+        <div data-state-success class="hidden">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <div>
+              <h2 class="text-lg font-bold" data-i18n="contact.successTitle">Vielen Dank!</h2>
+              <p class="text-slate-400 leading-relaxed text-sm" data-i18n="contact.successDesc">Ihre Mitteilung wurde gesendet. Wir melden uns bei Ihnen.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="index.html" class="inline-flex items-center gap-3 px-5 py-3 rounded-xl glass hover:bg-white/5 transition-colors text-slate-200 font-medium mt-12">
+        <svg class="w-5 h-5 text-blue-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+        </svg>
+        <span data-i18n="contact.back">Zurück zur Startseite</span>
+      </a>
+
+    </div>
+  </section>
+  <!-- ─────────────────────── FOOTER ─────────────────────── -->
+  <footer class="border-t border-white/5 py-12" style="background:rgba(0,0,0,0.3)">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+
+        <div class="flex items-center gap-3">
+          <img
+            src="https://wirthsim.com/files/theme-src/images/logo/WirthSim_Logo.png"
+            alt="WirthSim"
+            class="h-7 w-auto"
+            onerror="this.style.display='none'"
+          />
+          <span class="font-bold text-slate-300">WirthSim</span>
+        </div>
+
+        <nav class="flex flex-wrap items-center gap-6 text-sm text-slate-500">
+          <a href="index.html" class="hover:text-white transition-colors" data-i18n="nav.home">Home</a>
+          <a href="index.html#training" class="hover:text-white transition-colors" data-i18n="nav.training">Weiterbildung</a>
+          <a href="index.html#features" class="hover:text-white transition-colors" data-i18n="nav.product">Produkt</a>
+          <a href="dokumentation.html" class="hover:text-white transition-colors" data-i18n="nav.docs">Dokumentation</a>
+          <a href="kontakt.html" class="hover:text-white transition-colors" data-i18n="nav.contact">Kontakt</a>
+          <a href="https://wirthsim.com" target="_blank" rel="noopener" class="hover:text-white transition-colors">wirthsim.com</a>
+        </nav>
+
+        <div class="text-xs text-slate-600" data-i18n="footer.copy">
+          Design &amp; Bilder © Copyright Wirthsim
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    document.getElementById('burger').addEventListener('click', function() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('open');
+    });
+
+    // Close mobile menu on nav link click
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.remove('open');
+      });
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href === '#') return;
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+  <!-- Shared i18n dictionary + language switcher -->
+  <script src="../i18n.js"></script>
+  <!-- Download gate form (Web3Forms) -->
+  <script src="../forms.js"></script>
+
+</body>
+</html>

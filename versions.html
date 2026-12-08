@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>WirthSim — Versionen</title>
+<title>WirthSim - Versionen</title>
 <style>
   body { font: 16px/1.6 system-ui, -apple-system, sans-serif; max-width: 52rem;
          margin: 0 auto; padding: 3rem 1.5rem 6rem; color: #0f172a; background:#fff; }
@@ -32,17 +32,59 @@
 </head>
 <body>
 
-<h1>WirthSim — Versionen</h1>
+<h1>WirthSim - Versionen</h1>
 <p class="lead">Eingefrorene Stände der Website. Zu jeder Version die Änderungen seit der vorherigen.</p>
 
 <h2>Aktuell</h2>
 <section class="ver">
   <h3><a href="./">Letzter Stand</a> <small>master</small></h3>
   <p class="links">
-    <a href="vs2/">VS2 — dunkel</a>
-    <a href="vs3/">VS3 — hell</a>
+    <a href="vs2/">VS2 - dunkel</a>
+    <a href="vs3/">VS3 - hell</a>
   </p>
-  <ul class="commits"><li><details open><summary><span class="sha">82431d5</span> Serve Inter from our own hosting instead of Google Fonts</summary><pre>The four pages loaded Inter from fonts.googleapis.com, so every visitor's
+  <ul class="commits"><li><details open><summary><span class="sha">4228d0d</span> feat: apply Hermann's change requests of 08/Dec/26</summary><pre>1. Contact page:
+   - new kontakt.html in both variants, generated like the docs page
+   - fields of the old wirthsim.com form: name, e-mail, company, message
+   - &quot;Kontakt&quot; in the header, the mobile menu and the footer
+   - sent through Web3Forms to both recipients while testing
+
+2. Shared code for the generated pages and the forms:
+   - tools/lib/page-shell.js lifts header, footer and CSS out of index.html
+   - tools/build-contact-page.js builds the contact page on it
+   - tools/build-docs-page.js uses it as well
+   - download-form.js became forms.js and serves both forms
+
+3. Links to the contact page instead of dead ends:
+   - &quot;Schulung anfragen&quot; pointed at an invented info@wirthsim.com
+   - &quot;Jetzt Termin vereinbaren&quot; looked clickable but was a plain div
+   - &quot;Kontaktieren Sie uns&quot; in the training text
+   - &quot;Kontaktformular&quot; in About and in the download form intro
+
+4. LinkedIn above both forms, with Hermann's wording &quot;Kontakt Linkedin&quot;
+   and a sentence offering it as a second way to reach him.
+
+5. Content from the slides:
+   - new hero text, in all six languages
+   - second screenshot (3D view) between the screenshot and the video
+   - release news: 1.7.3 dated 15.05.2026, the 1.6.0 card removed
+   - About: the paragraph on licence revenue and the sentence on
+     Hermann's employer removed
+   - MovieDoc overview 1.7.0 in German and English, served locally
+     instead of the 1.6.0 file on wirthsim.com
+
+6. The product is called &quot;WirthSim&quot; now. &quot;Professional&quot; is gone
+   everywhere except the file name of the database scripts archive.
+
+7. Em and en dashes replaced by hyphens in all site text. Chinese gets
+   its own punctuation instead, since a hyphen there reads as &quot;--&quot;.
+
+8. The fallback text in the markup matches the German dictionary
+   everywhere again; 16 places had drifted since the August port.
+
+9. _notes/todo-before-launch.md:
+   - MovieDoc conversion to MP4, due at the move: the films use
+     Microsoft Video 1, which Windows no longer plays
+   - removal of the footer link to the old site, due at launch</pre></details></li><li><details open><summary><span class="sha">82431d5</span> Serve Inter from our own hosting instead of Google Fonts</summary><pre>The four pages loaded Inter from fonts.googleapis.com, so every visitor's
 browser contacted Google and handed over its IP address. LG München I
 awarded damages over exactly that in 2022, and the same exposure applies to
 a Swiss site with European visitors.
@@ -87,8 +129,8 @@ string-concatenating them in bash would break the page on the first quote.</pre>
   <section class="ver">
     <h3><a href="v/v3-2026-08-11/">v3-2026-08-11</a> <small>11.08.2026 · 00f046f</small></h3>
     <p class="links">
-      <a href="v/v3-2026-08-11/vs2/">VS2 — dunkel</a>
-      <a href="v/v3-2026-08-11/vs3/">VS3 — hell</a>
+      <a href="v/v3-2026-08-11/vs2/">VS2 - dunkel</a>
+      <a href="v/v3-2026-08-11/vs3/">VS3 - hell</a>
     </p>
     <ul class="commits"><li><details open><summary><span class="sha">00f046f</span> Embed the product video and ship the 1.7.0 documentation locally</summary><pre>The presentation was a .wmv, which no browser plays — it only ever downloaded.
 Re-encoded to H.264/AAC (CRF 16, SAR 16:15 kept, faststart) and embedded with
@@ -104,8 +146,8 @@ snapshots skip it and link to that single copy instead of carrying 34 MB each.</
   <section class="ver">
     <h3><a href="v/v2-2026-08-10/">v2-2026-08-10</a> <small>10.08.2026 · 0d64a4e</small></h3>
     <p class="links">
-      <a href="v/v2-2026-08-10/vs2/">VS2 — dunkel</a>
-      <a href="v/v2-2026-08-10/vs3/">VS3 — hell</a>
+      <a href="v/v2-2026-08-10/vs2/">VS2 - dunkel</a>
+      <a href="v/v2-2026-08-10/vs3/">VS3 - hell</a>
     </p>
     <ul class="commits"><li><details open><summary><span class="sha">0d64a4e</span> Port the original wirthsim.com texts into the new site</summary><pre>Home page and its three sub-pages, Produkt and Über Wirthsim now carry the
 wording from wirthsim.com instead of the copy written during the redesign.
@@ -124,8 +166,8 @@ under /v/&lt;label&gt;/ so earlier versions stay reachable for review.</pre></de
   <section class="ver">
     <h3><a href="v/v1-2026-06-24/">v1-2026-06-24</a> <small>24.06.2026 · ea7191d</small></h3>
     <p class="links">
-      <a href="v/v1-2026-06-24/vs2/">VS2 — dunkel</a>
-      <a href="v/v1-2026-06-24/vs3/">VS3 — hell</a>
+      <a href="v/v1-2026-06-24/vs2/">VS2 - dunkel</a>
+      <a href="v/v1-2026-06-24/vs3/">VS3 - hell</a>
     </p>
     <ul class="commits"><li><span class="sha">ea7191d</span> Add second recipient (hermann.wirth@wirthsim.com) to download form</li><li><details open><summary><span class="sha">7efd362</span> feat: simplify download card and add intro text from original site</summary><pre>Remove the card header (icon + product name) and the Version/License/
 Platform stats grid so the form sits directly under the section
