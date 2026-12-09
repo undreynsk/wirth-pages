@@ -57,7 +57,7 @@ const PRIVACY = [
     'Wir bearbeiten Ihre Daten, um Ihre Anfrage zu beantworten, unsere Leistungen zu erbringen und, sofern gewünscht, ein Angebot zu erstellen. Die Bearbeitung stützt sich je nach Fall auf Ihre Einwilligung, auf die Anbahnung oder Erfüllung eines Vertrags sowie auf unser berechtigtes Interesse an einem sicheren Websitebetrieb. Wir bearbeiten Ihre Daten nach Treu und Glauben, verhältnismässig und nur zu dem Ihnen mitgeteilten Zweck.'
   ]],
   ['4. Hosting und Server-Logs', [
-    'Diese Website wird bei der Metanet AG in der Schweiz gehostet. Beim Aufruf der Website verarbeitet der Hosting-Anbieter automatisch technische Zugriffsdaten (z. B. IP-Adresse, Datum und Uhrzeit des Zugriffs, abgerufene Seite, Browsertyp), um den sicheren und stabilen Betrieb sicherzustellen.'
+    'Diese Website wird bei [HOSTER] gehostet. Beim Aufruf der Website verarbeitet der Hosting-Anbieter automatisch technische Zugriffsdaten (z. B. IP-Adresse, Datum und Uhrzeit des Zugriffs, abgerufene Seite, Browsertyp), um den sicheren und stabilen Betrieb sicherzustellen.'
   ]],
   ['5. Aufbewahrungsdauer', [
     'Wir bewahren Personendaten nur so lange auf, wie es für die genannten Zwecke oder aufgrund gesetzlicher Pflichten erforderlich ist. Handelsrechtliche Aufbewahrungspflichten können längere Fristen vorsehen (Art. 958f OR, in der Regel 10 Jahre). Anfragen, die nicht zu einem Auftrag führen, löschen wir spätestens [ANZAHL] Monate nach dem letzten Kontakt.'
