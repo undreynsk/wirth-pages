@@ -42,7 +42,43 @@
     <a href="vs2/">VS2 - dunkel</a>
     <a href="vs3/">VS3 - hell</a>
   </p>
-  <ul class="commits"><li><details open><summary><span class="sha">4228d0d</span> feat: apply Hermann's change requests of 08/Dec/26</summary><pre>1. Contact page:
+  <ul class="commits"><li><details open><summary><span class="sha">0ea5399</span> feat: apply Hermann's answers of 09/Dec/26</summary><pre>1. Privacy policy and legal notice, German only:
+   - datenschutz.html from Hermann's text, aligned with the site:
+     - Metanet AG named as the host
+     - forms named, with Web3Forms as the service that sends them
+     - cookies and tracking: none today, his consent rules kept for later
+     - LinkedIn links explained
+     - date fixed from 2027 to 2026
+   - impressum.html from the address in the same document
+   - tools/build-legal-pages.js builds both on the shared shell
+   - other languages show a note that the text is German only
+   - links in the footer and under both forms
+
+2. Google Analytics removed from every page: the site now sets no
+   cookies, which is what the privacy policy states.
+
+3. Training is no longer advertised as free:
+   - heading &quot;Personal online training&quot;
+   - &quot;free&quot; removed from the intro and the product card
+   - the &quot;completely free&quot; bullet deleted
+   - the paragraph on costs and offers stays as it was
+
+4. Skype, shut down in May 2025, replaced by Teams:
+   - wording &quot;for example via Teams&quot; or &quot;Teams or a similar tool&quot;
+   - the meeting card shows a video camera instead of the WhatsApp logo
+   - keys renamed to training.meetingLabel and training.meetingAction
+
+5. Smaller text changes:
+   - &quot;ohne Registrierung&quot; removed, it contradicted the download form
+   - the LinkedIn sentence names Hermann Wirth instead of &quot;me&quot;
+   - downloads raised to 50'000, the user count stays at 10'000
+   - Russian spells the name &quot;Херманн Вирт&quot;
+
+6. Notes:
+   - questions-for-hermann.md: two settled points removed, four open
+     ones added (logo, retention period, Web3Forms, UID)
+   - todo-before-launch.md: Analytics done, MovieDoc conversion
+     confirmed, language URLs deferred by Hermann</pre></details></li><li><details open><summary><span class="sha">4228d0d</span> feat: apply Hermann's change requests of 08/Dec/26</summary><pre>1. Contact page:
    - new kontakt.html in both variants, generated like the docs page
    - fields of the old wirthsim.com form: name, e-mail, company, message
    - &quot;Kontakt&quot; in the header, the mobile menu and the footer
