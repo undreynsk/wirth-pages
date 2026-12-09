@@ -69,7 +69,7 @@ function main(t) {
 
           <p class="${t.linkedin}">
             <svg class="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">${ICON_LINKEDIN}</svg>
-            <span data-i18n="contact.linkedinIntro">Sie können mich auch über LinkedIn kontaktieren:</span>
+            <span data-i18n="contact.linkedinIntro">Sie können Hermann Wirth auch über LinkedIn kontaktieren:</span>
             <a href="${LINKEDIN}" target="_blank" rel="noopener" class="link-inline" data-i18n="contact.linkedin">Kontakt Linkedin</a>
           </p>
 
@@ -113,7 +113,7 @@ function main(t) {
               <span data-label-sending class="hidden" data-i18n="form.sending">Wird gesendet…</span>
             </button>
 
-            <p class="${t.small} text-center leading-relaxed" data-i18n="form.privacy">Ihre Daten werden ausschließlich zur Kontaktaufnahme verwendet und nicht an Dritte weitergegeben.</p>
+            <p class="${t.small} text-center leading-relaxed" data-i18n="form.privacy">Ihre Daten werden ausschließlich zur Kontaktaufnahme verwendet und nicht an Dritte weitergegeben. Mehr dazu in der <a href="datenschutz.html" class="link-inline">Datenschutzerklärung</a>.</p>
           </form>
         </div>
 

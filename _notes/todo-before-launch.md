@@ -28,12 +28,13 @@ will not contain them.
 
 ---
 
-## Remove Google Analytics -- **before launch**
+## Remove Google Analytics -- **done 09/Dec/26**
 
 `G-YXCQMW2BWN` was added on our own initiative; the customer never asked for it.
-It is our tracking ID, and it drags in consent-banner requirements under nDSG/GDPR.
-Remove it, or replace it with something cookie-free (Plausible, GoatCounter) if
-Hermann wants numbers.
+Removed from every page together with the privacy policy, which now states that
+the site sets no cookies and runs no tracking. If Hermann wants visitor numbers,
+use the hosting's log statistics: anything that sets cookies would make the
+policy wrong and bring back the consent banner.
 
 ---
 
@@ -58,13 +59,21 @@ switched off, both disappear. Copy them into `assets/` like the video and the PD
 None of this exists yet: meta description, Open Graph tags (no link preview in
 WhatsApp or LinkedIn today), favicon, `sitemap.xml`, `robots.txt`. 3-5 hours.
 
-## Language URLs for search engines -- **separate job, needs a decision**
+## Language URLs for search engines -- **deferred by Hermann 09/Dec/26**
 
 All six languages share one address; the language is switched by script and kept
 in localStorage. Search engines will only ever index the German version. Making
 the other languages findable means separate paths (`/en/`, `/fr/`, …) plus
-hreflang markup - an architecture change, 6-10 hours. Only worth it if Hermann
-expects traffic from search in languages other than German.
+hreflang markup - an architecture change, 6-10 hours.
+
+Hermann's answer: he will check a couple of months after launch how well Google
+finds the site in the supported languages, and decide then. Two things follow:
+
+- Set up Google Search Console at launch (part of the SEO basics), so there is
+  data on queries and countries when he looks.
+- Expect the result in advance: a search in English or French will mostly not
+  find the site, because Google sees only German. That is the architecture, not
+  a ranking problem, and the answer to it is this job.
 
 ---
 
@@ -84,7 +93,7 @@ Fine for now; worth watching once the site is public. The contact page added on
 
 ---
 
-## Convert the MovieDoc videos to MP4 -- **during the move, agreed with Hermann**
+## Convert the MovieDoc videos to MP4 -- **during the move, confirmed by Hermann 09/Dec/26**
 
 Hermann reported (slide 10 of his 08/Dec/26 changes) that the MovieDoc films no
 longer open on Windows: error `0xC00D5212`, codec not supported.

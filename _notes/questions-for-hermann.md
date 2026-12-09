@@ -13,39 +13,31 @@ stays in the commit message and in the version log.
 
 ---
 
-## 1. Schulungen -- kostenlos oder kostenpflichtig? -- **open**
+## 1. Logo without "Professional" -- **open**
 
-The old site contradicts itself:
-
-- [Home page](https://wirthsim.com/): *"Nehmen Sie an einer **kostenfreien** Schulung teil."*
-- [Weiterbildung](https://wirthsim.com/home-news/Weiterbildung.html): *"Der Zeitbedarf und **Kosten** richtet sich nach den gewünschten Ausbildungsmodulen ... wir unterbreiten Ihnen gerne ein Angebot."*
-
-Both texts are now on the new page, in the same section -- so the contradiction is
-visible in one screen:
-[dark](https://undreynsk.github.io/wirth-pages/vs2/#training) |
-[light](https://undreynsk.github.io/wirth-pages/vs3/#training).
-`training.desc` promises a free course, `training.p2` mentions costs, and the bullet
-`training.li3` says *"Vollständig kostenlos -- keine versteckten Gebühren"*.
-
-**Question:** which is correct? Free introduction plus paid modules, or free throughout?
-Depending on the answer, `training.desc`, `training.p2` and `training.li3` have to be aligned.
+The product is called "WirthSim" now, and "Professional" is gone from every text.
+The logo in the header is a picture from the old site, and "WIRTHSIM Professional"
+is drawn into it. Does Hermann have a logo file without it, or do we keep the old one?
 
 ---
 
-## 2. "Über 10.000 Anwender" vs. "über 10'000 Downloads" -- **open**
+## 2. Privacy policy: how long to keep enquiries -- **open**
 
-The old site uses both wordings, in different places:
+Section 5 of `datenschutz.html` still reads "spätestens [ANZAHL] Monate nach dem
+letzten Kontakt". Hermann has to name the number of months; 6 or 12 are common.
 
-- [Home page](https://wirthsim.com/): *"Es freut uns den weltweit über 10'000 WirthSim **Anwendern** unser Produkt ... zur Verfügung zu stellen."* -> users
-- [Über Wirthsim](https://wirthsim.com/wirthsim-68.html): *"Die Freeware ... wurde seit 2009 weit über **10'000 mal** von unserer Webseite herunter **geladen**."* -> downloads
+---
 
-The new site carries both, inherited from those two pages: `news.r1Desc` and `news.r2Desc`
-speak of users
-([dark](https://undreynsk.github.io/wirth-pages/vs2/#news) |
-[light](https://undreynsk.github.io/wirth-pages/vs3/#news)),
-`about.p1` of downloads
-([dark](https://undreynsk.github.io/wirth-pages/vs2/#about) |
-[light](https://undreynsk.github.io/wirth-pages/vs3/#about)).
+## 3. Privacy policy: where Web3Forms processes data -- **open**
 
-**Question:** which figure is real -- 10,000 users or 10,000 downloads? Is there a newer number?
-Once decided, all three places get aligned.
+Both forms send name and e-mail through Web3Forms (section 8). If the service
+processes data outside Switzerland, the nDSG needs a sentence on the transfer abroad.
+Check Web3Forms' own privacy terms before launch.
+
+---
+
+## 4. Impressum: UID and representation -- **open**
+
+`impressum.html` lists A.Lern.Plan GmbH, Hermann Wirth, the address and the e-mail.
+For a GmbH a Swiss legal notice usually also gives the UID number (CHE-xxx.xxx.xxx)
+and who may represent the company (e.g. Geschäftsführer). Neither is known yet.
