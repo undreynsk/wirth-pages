@@ -13,22 +13,14 @@ stays in the commit message and in the version log.
 
 ---
 
-## 1. Logo without "Professional" -- **open**
-
-The product is called "WirthSim" now, and "Professional" is gone from every text.
-The logo in the header is a picture from the old site, and "WIRTHSIM Professional"
-is drawn into it. Does Hermann have a logo file without it, or do we keep the old one?
-
----
-
-## 2. Privacy policy: how long to keep enquiries -- **open**
+## 1. Privacy policy: how long to keep enquiries -- **open**
 
 Section 5 of `datenschutz.html` still reads "spätestens [ANZAHL] Monate nach dem
 letzten Kontakt". Hermann has to name the number of months; 6 or 12 are common.
 
 ---
 
-## 3. Privacy policy: where Web3Forms processes data -- **open**
+## 2. Privacy policy: where Web3Forms processes data -- **open**
 
 Both forms send name and e-mail through Web3Forms (section 8). If the service
 processes data outside Switzerland, the nDSG needs a sentence on the transfer abroad.
@@ -36,7 +28,7 @@ Check Web3Forms' own privacy terms before launch.
 
 ---
 
-## 4. Impressum: UID and representation -- **open**
+## 3. Impressum: UID and representation -- **open**
 
 `impressum.html` lists A.Lern.Plan GmbH, Hermann Wirth, the address and the e-mail.
 For a GmbH a Swiss legal notice usually also gives the UID number (CHE-xxx.xxx.xxx)
